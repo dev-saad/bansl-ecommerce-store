@@ -1,3 +1,4 @@
+import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import type { Metadata } from "next";
 import { Geist, Montserrat } from "next/font/google";
@@ -23,11 +24,12 @@ export default function RootLayout({
  children: React.ReactNode;
 }>) {
  return (
-  <html lang="en">
+  <html lang="en" className="no-scrollbar">
    <body
-    className={`${geistSans.variable} ${montserrat.variable} font-(--font-montserrat-sans) antialiased`}>
+    className={`${geistSans.variable} ${montserrat.variable} font-(--font-montserrat-sans) antialiased !pt-[141px] `}>
     <Header />
     {children}
+    <Footer />
    </body>
   </html>
  );

@@ -1,12 +1,14 @@
+import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 
 interface Props {
  title: string;
  description: string;
  children: ReactNode;
+ contentClasses?: string;
 }
 
-const Section = ({ title, description, children }: Props) => {
+const Section = ({ title, description, children, contentClasses }: Props) => {
  return (
   <section className="w-full">
    <div className="container flex flex-col items-center">
@@ -18,7 +20,10 @@ const Section = ({ title, description, children }: Props) => {
       {description}
      </p>
     )}
-    <div className="mt-14 w-full">{children}</div>
+    <div
+     className={cn("mt-14 w-full flex flex-col items-center", contentClasses)}>
+     {children}
+    </div>
    </div>
   </section>
  );

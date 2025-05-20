@@ -1,12 +1,10 @@
 "use client";
 
-import { breakpoints } from "@/enums/screenSizes";
-import { Breakpoint } from "@/hooks/breakpoints";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "./ui/button";
+import MotionButton from "../motion-elements/MotionButton";
 
 interface Props {
  image: string;
@@ -21,7 +19,7 @@ const BannerCard = ({ image, title, description, link }: Props) => {
    y: 0,
   },
   hover: {
-   y: -20,
+   y: -10,
   },
  };
  const contentVariants = {
@@ -49,35 +47,31 @@ const BannerCard = ({ image, title, description, link }: Props) => {
  };
  return (
   <motion.div
-   className="w-full aspect-1/1 relative rounded-xl overflow-hidden"
+   className="w-full h-36 relative rounded-xl overflow-hidden flex bg-primary-foreground p-2 shadow-lg ring ring-primary/10"
    initial="default"
    whileHover="hover"
    exit="default"
    variants={cardVariants}>
-   <div className="w-full h-full relative">
+   <div className="flex-1 max-w-2/5 aspect-square relative rounded-lg overflow-hidden">
     <Image src={image} alt="Banner Image" fill objectFit="cover" />
    </div>
-   <div className="absolute inset-0 bg-accent-foreground/60 z-10 flex flex-col items-center justify-center px-3">
-    <h4 className="text-secondary text-xl lg:text-2xl text-center">{title}</h4>
+   <div className="flex flex-col flex-1 items-center justify-center px-3">
+    <h4 className="text-xl text-center">{title}</h4>
     <motion.div
      variants={contentVariants}
      className="flex flex-col items-center">
      <motion.p
-      className="text-secondary/70 text-center max-w-46 text-sm lg:text-base"
+      className="text-center max-w-46 text-sm text-muted-foreground"
       variants={contentItem}>
       {description}
      </motion.p>
-     <motion.div variants={contentItem} className="mt-3 lg:mt-5">
-      <Button
-       variant="secondary"
-       size={Breakpoint(breakpoints.LG) ? "sm" : "default"}
-       className=""
-       asChild>
+     <motion.div variants={contentItem} className="mt-3">
+      <MotionButton className="" asChild>
        <Link href={link} className="">
         Browse
         <ArrowRight className="" />
        </Link>
-      </Button>
+      </MotionButton>
      </motion.div>
     </motion.div>
    </div>

@@ -120,15 +120,18 @@
   @apply bg-background text-foreground;
  }
  .gap-grid {
-  @apply md:gap-4 lg:gap-7 2xl:gap-10;
+  @apply gap-4 lg:gap-7 2xl:gap-10;
  }
 }
 
 @layer components {
  .container {
-  @apply mx-auto px-3;
+  @apply mx-auto px-3 pb-28;
  }
 }
 
 @layer utilities {
+ .no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+ }
 }

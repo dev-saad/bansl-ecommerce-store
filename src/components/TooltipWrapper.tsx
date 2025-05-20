@@ -19,7 +19,11 @@ const TooltipWrapper = ({ children, content, side }: Props) => {
   <TooltipProvider>
    <Tooltip disableHoverableContent>
     <TooltipTrigger asChild>{children}</TooltipTrigger>
-    <TooltipContent sideOffset={10} side={side} hideWhenDetached>
+    <TooltipContent
+     sideOffset={10}
+     side={side}
+     className="z-[100]"
+     hideWhenDetached>
      <p>{content}</p>
     </TooltipContent>
    </Tooltip>

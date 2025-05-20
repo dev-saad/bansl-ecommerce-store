@@ -1,31 +1,57 @@
-import { getTopProducts } from "@/actions/getProducts";
-import Banner from "@/components/Banner";
-import Products from "@/components/Products";
+import { getBlogs } from "@/actions/getBlogs";
+import { getPopularProducts, getTopProducts } from "@/actions/getProducts";
+import GridCards from "@/components/GridCards";
+import Banner from "@/components/homepage/Banner";
+import MotionButton from "@/components/motion-elements/MotionButton";
+import PostCard from "@/components/PostCard";
+import ProductCard from "@/components/ProductCard";
 import Section from "@/components/Section";
-import { convertCurrency } from "@/lib/convertCurrency";
-import { cookies } from "next/headers";
+import { Input } from "@/components/ui/input";
 
 export default async function Home() {
  const topProducts = await getTopProducts();
- const currency = (await cookies()).get("currency")?.value || "USD";
- const basePrice = 100; // from DB in USD
- const price = await convertCurrency(basePrice, "USD", currency);
+ const popularProducts = await getPopularProducts();
+ const blogs = await getBlogs();
 
  return (
-  <div className="space-y-30">
+  <div className="">
    <Banner />
    <Section
     title="Top Rated"
     description="Explore our collection of top-rated furniture, handpicked for quality and
       style to elevate your living spaces.">
-    <Products products={topProducts} showAllLink="/products" />
-    price: {price}
+    <GridCards showAllLink="/products">
+     {topProducts.map((product) => (
+      <ProductCard key={product.id} {...product} />
+     ))}
+    </GridCards>
    </Section>
    <Section
-    title="Top Rated"
-    description="Explore our collection of top-rated furniture, handpicked for quality and
+    title="Most Popular"
+    description="Explore our collection of most-popular furniture, handpicked for quality and
       style to elevate your living spaces.">
-    <Products products={topProducts} showAllLink="/products" />
+    <GridCards>
+     {popularProducts.map((product) => (
+      <ProductCard key={product.id} {...product} />
+     ))}
+    </GridCards>
+   </Section>
+   <Section
+    title="Our Blog"
+    description="Stay updated with our latest articles, tips, and trends in furniture and home decor.">
+    <GridCards showAllLink="/" gridClasses="pb-0">
+     {blogs.map((blog) => (
+      <PostCard key={blog.id} {...blog} />
+     ))}
+    </GridCards>
+   </Section>
+   <Section
+    title="Newsletter"
+    description="Subscribe to our newsletter to receive the latest updates, offers, and trends directly in your inbox.">
+    <div className="flex items-center space-y-4 w-full max-w-sm gap-2">
+     <Input type="email" placeholder="Enter your email" className="mb-0" />
+     <MotionButton className="cursor-pointer">Subscribe</MotionButton>
+    </div>
    </Section>
   </div>
  );
