@@ -140,6 +140,9 @@
  .prose ul li {
   @apply text-lg sm:text-xl;
  }
+ .prose code {
+  @apply bg-muted text-muted-foreground px-1 py-0.5 rounded-sm font-mono text-sm whitespace-pre-wrap;
+ }
 }
 
 @layer components {

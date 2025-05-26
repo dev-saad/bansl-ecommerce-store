@@ -36,17 +36,15 @@ export default async function Home() {
      ))}
     </GridCards>
    </Section>
-   {blogsData && (
-    <Section
-     title="Our Blog"
-     description="Stay updated with our latest articles, tips, and trends in furniture and home decor.">
-     <GridCards showAllLink="/" gridClasses="pb-0">
-      {blogsData?.blogs?.slice(1, 5).map((blog) => (
-       <PostCard key={blog.id} {...blog} />
-      ))}
-     </GridCards>
-    </Section>
-   )}
+   <Section
+    title="Our Blog"
+    description="Stay updated with our latest articles, tips, and trends in furniture and home decor.">
+    <GridCards showAllLink="/" gridClasses="pb-0">
+     {blogsData?.blogs?.slice(1, 5).map((blog) => (
+      <PostCard key={blog.id} {...blog} />
+     ))}
+    </GridCards>
+   </Section>
    <Section
     title="Newsletter"
     description="Subscribe to our newsletter to receive the latest updates, offers, and trends directly in your inbox.">

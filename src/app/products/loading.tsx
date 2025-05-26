@@ -6,11 +6,12 @@ const Loading = () => {
   <div className="flex flex-col space-y-3">
    <div className="container flex flex-col gap-8">
     <Skeleton className="w-full h-[60px]" />
-    <div className="flex gap-6">
-     <div className="flex flex-col gap-3 flex-1 lg:max-w-1/6 min-w-[220px]">
+    <div className="flex flex-col lg:flex-row gap-6">
+     <div className="hidden lg:flex flex-col gap-3 flex-1 lg:max-w-1/6 min-w-[220px]">
       <Skeleton className="w-full h-80" />
       <Skeleton className="w-full h-80" />
      </div>
+     <Skeleton className="w-20 h-9 lg:hidden" />
      <GridCards>
       {Array.from({ length: 12 }).map((_, index) => (
        <div className="flex flex-col space-y-3 w-full aspect-17/19" key={index}>

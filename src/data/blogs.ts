@@ -119,133 +119,132 @@ export const blogs: BlogType[] = [
   subTitle:
    "Techniques and best practices to build websites that look great on every screen size. From media queries to modern CSS, this guide walks through how to design with flexibility, speed, and user experience in mind.",
   name: "Saad Karim",
-  description: `
-A complete guide for web developers aiming to build responsive, mobile-friendly websites. Understand the principles of flexible design, breakpoints, mobile-first workflows, and key tools for testing responsiveness. Learn how to go beyond media queries and build layouts that adapt smoothly across devices.
+  description: `A complete guide for web developers aiming to build responsive, mobile-friendly websites. Understand the principles of flexible design, breakpoints, mobile-first workflows, and key tools for testing responsiveness. Learn how to go beyond media queries and build layouts that adapt smoothly across devices.
+  
+  This post walks you through best practices, modern CSS techniques like \`clamp()\` and \`container queries\`, and common mistakes to avoid. By the end, you'll have a repeatable process for making every project look great—no matter the screen size.
+  
+  #### 1. Start Mobile-First
+  
+  Design for the smallest screen first. It forces you to prioritize:
+  - Core layout
+  - Key content
+  - Performance
 
-This post walks you through best practices, modern CSS techniques like \`clamp()\` and \`container queries\`, and common mistakes to avoid. By the end, you'll have a repeatable process for making every project look great—no matter the screen size.
-
-#### 1. Start Mobile-First
-
-Design for the smallest screen first. It forces you to prioritize:
-- Core layout
-- Key content
-- Performance
-
-Once that works, scale up with media queries.
-
-\`\`\`css
-/* Base styles: Mobile first */
-body {
-  font-size: 16px;
-}
-
-/* Scale up for larger screens */
-@media (min-width: 768px) {
+  Once that works, scale up with media queries.
+  
+  \`\`\`css
+  /* Base styles: Mobile first */
   body {
-    font-size: 18px;
+    font-size: 16px;
   }
-}
-\`\`\`
-
-<Quote name="Ethan Marcotte">
-  "Responsive design is not a trend — it's a fundamental shift in how we build for the web."
-</Quote>
-
-#### 2. Use Relative Units
-
-Avoid hardcoded pixels.
-Use:
-- \`rem\` for typography
-- \`%\`, \`vw\`, \`vh\` for layout
-- \`clamp()\` for fluid sizing
-
-\`\`\`css
-h1 {
-  font-size: clamp(1.5rem, 2vw + 1rem, 3rem);
-}
-\`\`\`
-
-#### 3. Breakpoints That Make Sense
-
-Don’t follow arbitrary device widths.
-Instead, add breakpoints when your layout **breaks**.
-
-Common breakpoints (as a reference):
-- 480px – small phones
-- 768px – tablets
-- 1024px – small laptops
-- 1280px – desktops
-
-But again: base it on your design, not someone else’s template.
-
-#### 4. Modern Layout Tools
-
-Make use of:
-- Flexbox for 1D layout
-- CSS Grid for 2D layout
-- \`minmax()\`, \`auto-fit\`, and \`auto-fill\` for flexible grids
-
-\`\`\`css
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 1rem;
-}
-\`\`\`
-
-#### 5. Test on Real Devices
-
-Use browser dev tools, but don’t stop there.
-Also test:
-- Your own phone
-- A tablet if possible
-- Screen readers (if accessibility matters)
-
-Tools like:
-- [Responsively App](https://responsively.app/)
-- [BrowserStack](https://www.browserstack.com/)
-- Chrome's device toolbar
-
-<BlogImg src="https://images.unsplash.com/photo-1615800001997-cb9f68304c35?auto=format&fit=crop&w=1740&q=80" alt="Responsive design in action"/>
-
-#### 6. Performance Still Wins
-
-A site that’s responsive but slow = still a bad experience.
-
-Optimize:
-- Images (use \`srcset\`)
-- Fonts (subset, preload)
-- CSS (avoid bloated frameworks)
-
-Use [Lighthouse](https://developers.google.com/web/tools/lighthouse/) to audit.
-
-#### 7. Go Beyond Media Queries
-
-New CSS specs let you target layout context directly:
-- **Container Queries** (CSS now supports them)
-- **Aspect-ratio**
-- **\`:has()\`** pseudo selector for parent-state logic
-
-\`\`\`css
-@container (min-width: 600px) {
-  .card {
-    flex-direction: row;
+  
+  /* Scale up for larger screens */
+  @media (min-width: 768px) {
+    body {
+      font-size: 18px;
+    }
   }
-}
-\`\`\`
-
-This is the future of responsive design: based on context, not just screen width.
-
-#### 8. Final Thoughts
-
-Responsive design is a skill.
-It’s not about memorizing breakpoints—it’s about thinking fluidly.
-
-Start small.
-Test often.
-And always design with the end user in mind.
-
-Your sites will look and feel better across the board.
+  \`\`\`
+  
+  <Quote name="Ethan Marcotte">
+    "Responsive design is not a trend — it's a fundamental shift in how we build for the web."
+  </Quote>
+  
+  #### 2. Use Relative Units
+  
+  Avoid hardcoded pixels.
+  Use:
+  - \`rem\` for typography
+  - \`%\`, \`vw\`, \`vh\` for layout
+  - \`clamp()\` for fluid sizing
+  
+  \`\`\`css
+  h1 {
+    font-size: clamp(1.5rem, 2vw + 1rem, 3rem);
+  }
+  \`\`\`
+  
+  #### 3. Breakpoints That Make Sense
+  
+  Don’t follow arbitrary device widths.
+  Instead, add breakpoints when your layout **breaks**.
+  
+  Common breakpoints (as a reference):
+  - 480px – small phones
+  - 768px – tablets
+  - 1024px – small laptops
+  - 1280px – desktops
+  
+  But again: base it on your design, not someone else’s template.
+  
+  #### 4. Modern Layout Tools
+  
+  Make use of:
+  - Flexbox for 1D layout
+  - CSS Grid for 2D layout
+  - \`minmax()\`, \`auto-fit\`, and \`auto-fill\` for flexible grids
+  
+  \`\`\`css
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  \`\`\`
+  
+  #### 5. Test on Real Devices
+  
+  Use browser dev tools, but don’t stop there.
+  Also test:
+  - Your own phone
+  - A tablet if possible
+  - Screen readers (if accessibility matters)
+  
+  Tools like:
+  - [Responsively App](https://responsively.app/)
+  - [BrowserStack](https://www.browserstack.com/)
+  - Chrome's device toolbar
+  
+  <BlogImg src="https://images.unsplash.com/photo-1615800001997-cb9f68304c35?auto=format&fit=crop&w=1740&q=80" alt="Responsive design in action"/>
+  
+  #### 6. Performance Still Wins
+  
+  A site that’s responsive but slow = still a bad experience.
+  
+  Optimize:
+  - Images (use \`srcset\`)
+  - Fonts (subset, preload)
+  - CSS (avoid bloated frameworks)
+  
+  Use [Lighthouse](https://developers.google.com/web/tools/lighthouse/) to audit.
+  
+  #### 7. Go Beyond Media Queries
+  
+  New CSS specs let you target layout context directly:
+  - **Container Queries** (CSS now supports them)
+  - **Aspect-ratio**
+  - **\`:has()\`** pseudo selector for parent-state logic
+  
+  \`\`\`css
+  @container (min-width: 600px) {
+    .card {
+      flex-direction: row;
+    }
+  }
+  \`\`\`
+  
+  This is the future of responsive design: based on context, not just screen width.
+  
+  #### 8. Final Thoughts
+  
+  Responsive design is a skill.
+  It’s not about memorizing breakpoints—it’s about thinking fluidly.
+  
+  Start small.
+  Test often.
+  And always design with the end user in mind.
+  
+  Your sites will look and feel better across the board.
   `,
   tags: [
    "Responsive Design",

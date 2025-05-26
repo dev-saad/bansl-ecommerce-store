@@ -7,7 +7,6 @@ import PostCard from "../PostCard";
 
 const LatestBlogs = ({ blogs }: { blogs: BlogType[] }) => {
  const isSm = useBreakpoint(breakpoints.SM);
-
  return (
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2 gap-5 place-items-center">
    {blogs.map((blog, index) => (

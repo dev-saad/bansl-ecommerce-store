@@ -345,7 +345,7 @@ const ProductCard = ({
    </AnimatePresence>
    <m.div
     className={cn(
-     "relative group w-full aspect-17/19 flex flex-col gap-2 will-change-transform",
+     "relative group w-full aspect-17/19 flex flex-col gap-2 will-change-transform shadow-[0px_4px_20px_0px] shadow-foreground/8 ring-2 ring-primary/10 p-2 rounded-lg",
      isTouch && "aspect-16/19",
      className
     )}

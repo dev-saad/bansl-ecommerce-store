@@ -29,7 +29,7 @@ const ProductsPage = async ({
  }
  return (
   <section>
-   <div className="container">
+   <div className="container max-sm:py-10">
     <div className="flex flex-col gap-8">
      <div className="w-full flex justify-between items-center px-4 py-3 ring ring-primary/10 rounded-lg">
       <span>

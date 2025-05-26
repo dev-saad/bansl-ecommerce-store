@@ -23,15 +23,13 @@ const BlogPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
   <>
    <BlogContent blog={blog} />
    <Separator className="container p-0" />
-   {blogsData && (
-    <Section title="Related Blogs">
-     <GridCards>
-      {blogsData?.blogs?.slice(1, 5).map((blog) => (
-       <PostCard key={blog.id} {...blog} />
-      ))}
-     </GridCards>
-    </Section>
-   )}
+   <Section title="Related Blogs">
+    <GridCards>
+     {blogsData?.blogs?.slice(1, 5).map((blog) => (
+      <PostCard key={blog.id} {...blog} />
+     ))}
+    </GridCards>
+   </Section>
   </>
  );
 };
