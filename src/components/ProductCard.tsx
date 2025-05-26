@@ -360,7 +360,7 @@ const ProductCard = ({
      <Link
       href={productLink(name, id)}
       className="block relative w-full h-full">
-      {images.slice(0, 2).map((img, index) => (
+      {images?.slice(0, 2)?.map((img, index) => (
        <Img
         className={`w-full h-full absolute top-0 rounded-lg overflow-hidden ${
          index === 0 && "z-10"
