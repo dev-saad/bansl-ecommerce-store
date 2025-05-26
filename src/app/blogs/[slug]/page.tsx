@@ -15,19 +15,23 @@ const BlogPage = async ({ params }: { params: Promise<{ slug: string }> }) => {
  const blog = await getBlogsById(id);
  const blogsData = await getBlogs();
 
+ if (!blog) {
+  return notFound();
+ }
+
  return (
   <>
    <BlogContent blog={blog} />
    <Separator className="container p-0" />
-   <Section>
+   {blogsData && (
     <Section title="Related Blogs">
      <GridCards>
-      {blogsData.blogs.slice(1, 5).map((blog) => (
+      {blogsData?.blogs?.slice(1, 5).map((blog) => (
        <PostCard key={blog.id} {...blog} />
       ))}
      </GridCards>
     </Section>
-   </Section>
+   )}
   </>
  );
 };

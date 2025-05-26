@@ -3,6 +3,7 @@ import Counter from "@/components/Counter";
 import Img from "@/components/Image";
 import MotionButton from "@/components/motion-elements/MotionButton";
 import ProductCarousel from "@/components/product/ProductCarousel";
+import ProductCard from "@/components/ProductCard";
 import ProductsCarousel from "@/components/ProductsCarousel";
 import Section from "@/components/Section";
 import {
@@ -326,7 +327,7 @@ const ProductPage = async ({ params }: { params: Promise<{ id: string }> }) => {
    </Section>
    <Separator className="container p-0" />
    <Section title="Suggested for you">
-    <ProductsCarousel products={topProducts} />
+    <ProductsCarousel data={topProducts} Component={ProductCard} />
    </Section>
   </>
  );

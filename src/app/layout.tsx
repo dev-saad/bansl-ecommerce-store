@@ -31,7 +31,7 @@ export default function RootLayout({
     <MotionConfig reducedMotion="user">
      <LazyMotion features={domMax}>
       <Header />
-      {children}
+      <main className="min-h-[80dvh]">{children}</main>
       <Footer />
      </LazyMotion>
     </MotionConfig>

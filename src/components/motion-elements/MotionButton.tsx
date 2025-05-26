@@ -75,7 +75,7 @@ const MotionButton = ({
    variants={motionVariants}
    layoutId={layoutId}
    transition={transition}
-   className={cn("w-fit h-fit", mainClass)}>
+   className={cn("w-fit h-fit will-change-transform", mainClass)}>
    <m.div
     whileHover={buttonHoverEffect}
     whileTap={{
@@ -91,7 +91,7 @@ const MotionButton = ({
       duration: 0.3,
      },
     }}
-    className="w-fit h-fit">
+    className="w-fit h-fit ">
     <Button {...props}>{children}</Button>
    </m.div>
   </m.div>
