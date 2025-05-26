@@ -1,4 +1,7 @@
+"use server";
+
 import { FinalProductsType, ProductType } from "@/types/product";
+import { notFound } from "next/navigation";
 
 export async function getTopProducts(): Promise<ProductType[]> {
  try {
@@ -50,7 +53,8 @@ export async function getProducts(
 ): Promise<FinalProductsType> {
  try {
   const response = await fetch(
-   `${process.env.NEXT_PUBLIC_BASE_URL}/api/products?category=${category}&search=${search}&sort=${sort}&page=${page}`
+   `${process.env.NEXT_PUBLIC_BASE_URL}/api/products?category=${category}&search=${search}&sort=${sort}&page=${page}`,
+   { next: { revalidate: 60 * 60 * 24 } }
   );
 
   if (!response.ok) {
@@ -59,7 +63,7 @@ export async function getProducts(
 
   // Assuming the API returns { products: ProductType[], totalProducts: number }
   const data = await response.json();
-  return data;
+  return await data;
  } catch (error) {
   console.error("Error fetching products by category:", error);
   return {
@@ -68,6 +72,29 @@ export async function getProducts(
    filteredProducts: [],
    categories: [],
    names: [],
+   endIndex: 0,
+   productPerPage: 0,
+   startIndex: 0,
+   totalPages: 0,
   };
  }
 }
+
+export const getProductById = async (id: string) => {
+ try {
+  const response = await fetch(
+   `${process.env.NEXT_PUBLIC_BASE_URL}/api/products/${id}`,
+   { next: { revalidate: 60 * 60 * 24 } }
+  );
+
+  if (!response.ok) {
+   throw new Error("Error fetching the product:");
+  }
+
+  const data = await response.json();
+  return data;
+ } catch (error) {
+  console.error("Error fetching the product:", error);
+  notFound();
+ }
+};

@@ -1,13 +1,14 @@
 "use client";
 
 import { breakpoints } from "@/enums/screenSizes";
-import { Breakpoint } from "@/hooks/breakpoints";
+import { useBreakpoint } from "@/hooks/breakpoints";
 import { useScrollDirection } from "@/hooks/scroll";
 import { contacts, socials } from "@/lib/siteData";
 import { cn } from "@/lib/utils";
 import { DropdownMenu } from "@radix-ui/react-dropdown-menu";
 import { LucideShoppingCart, SearchIcon, User2Icon } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import Logo from "./Logo";
@@ -26,6 +27,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 const Header = () => {
  const [showSearch, setShowSearch] = useState(false);
  const logoRef = useRef<HTMLDivElement>(null);
+ const isDesktop = useBreakpoint(breakpoints.LG);
  const searchVariants = {
   hidden: {
    maxWidth: "2.25rem",
@@ -33,7 +35,7 @@ const Header = () => {
   },
   visible: {
    maxWidth: "14rem",
-   width: Breakpoint(breakpoints.LG) ? "12rem" : "14rem",
+   width: isDesktop ? "14rem" : "12rem",
    opacity: 1,
   },
  };
@@ -41,12 +43,12 @@ const Header = () => {
  const { isScrolled } = useScrollDirection();
 
  return (
-  <motion.header
+  <m.header
    layoutRoot
    className="flex flex-col justify-center items-center divide-y fixed z-50 w-full bg-background top-0">
    <div className="w-full">
-    <div className="container flex items-center h-20 pb-0">
-     <motion.div
+    <div className="container flex items-center h-20 py-0">
+     <m.div
       ref={logoRef}
       animate={
        isScrolled
@@ -58,10 +60,10 @@ const Header = () => {
           }
       }>
       <Logo />
-     </motion.div>
+     </m.div>
      <AnimatePresence initial={false}>
       {!isScrolled && (
-       <motion.div
+       <m.div
         className="flex-1 flex justify-between ml-10 md:ml-20"
         initial={{
          opacity: 0,
@@ -87,7 +89,13 @@ const Header = () => {
             <Link
              href={link}
              key={data}
-             className={cn(buttonVariants({ variant: "link", size: "sm" }))}>
+             className={cn(
+              buttonVariants({
+               variant: "link",
+               size: "sm",
+               className: "text-foreground hover:text-primary",
+              })
+             )}>
              <Icon />
              <span>{data}</span>
             </Link>
@@ -96,19 +104,24 @@ const Header = () => {
         </address>
         <div className="ml-auto flex gap-2 items-center">
          {socials.map(({ Icon, link, name }) => (
-          <MotionButton variant={"outline"} size={"icon"} key={name} asChild>
+          <MotionButton
+           variant={"outline"}
+           size={"icon"}
+           className="text-foreground hover:text-primary"
+           key={name}
+           asChild>
            <Link href={link}>
             <Icon />
            </Link>
           </MotionButton>
          ))}
         </div>
-       </motion.div>
+       </m.div>
       )}
      </AnimatePresence>
     </div>
    </div>
-   <motion.div
+   <m.div
     className="container py-0 h-14"
     animate={
      isScrolled
@@ -122,7 +135,7 @@ const Header = () => {
     transition={{
      duration: 0.3,
     }}>
-    <motion.div
+    <m.div
      className="h-full flex items-center flex-wrap ml-auto "
      animate={
       isScrolled
@@ -150,7 +163,7 @@ const Header = () => {
      <NavMenu />
      <div className="flex items-center gap-2 ml-auto">
       <div className="flex relative pl-1 gap-1">
-       <motion.div
+       <m.div
         variants={searchVariants}
         initial={"hidden"}
         animate={showSearch ? "visible" : "hidden"}
@@ -166,7 +179,7 @@ const Header = () => {
          className="max-w-full"
          placeholder="Search for what you need"
         />
-       </motion.div>
+       </m.div>
        <Button
         variant={showSearch ? "secondary" : "ghost"}
         size={"icon"}
@@ -203,9 +216,9 @@ const Header = () => {
        </Popover>
       </div>
      </div>
-    </motion.div>
-   </motion.div>
-  </motion.header>
+    </m.div>
+   </m.div>
+  </m.header>
  );
 };
 

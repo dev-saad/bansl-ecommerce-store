@@ -1,52 +1,118 @@
 "use client";
 
+import { cn, slugify } from "@/lib/utils";
 import { BlogType } from "@/types/blog";
-import { motion } from "motion/react";
-import Image from "next/image";
+import { DotIcon } from "lucide-react";
+import { HTMLMotionProps } from "motion/react";
+import * as m from "motion/react-m";
 import Link from "next/link";
+import Img from "./Image";
 import MotionButton from "./motion-elements/MotionButton";
 
-const PostCard = ({ title, description, publishedDate, img }: BlogType) => {
+const PostCard = ({
+ title,
+ description,
+ publishedDate,
+ img,
+ name,
+ orientation,
+ className,
+ id,
+ subTitle,
+}: BlogType & {
+ orientation?: "horizontal" | "vertical";
+} & HTMLMotionProps<"div">) => {
+ const postLink = `/blogs/${slugify(title)}-${id}`;
  const imgMotion = {
+  default:
+   orientation === "horizontal"
+    ? {
+       width: "50%",
+      }
+    : {
+       height: "57%",
+      },
+  hover:
+   orientation === "horizontal"
+    ? {
+       width: "0%",
+      }
+    : {
+       height: "0%",
+      },
+ };
+
+ const cardVariants = {
   default: {
-   height: "57%",
+   opacity: 0,
+   scale: 0.95,
   },
   animate: {
-   height: "46.6%",
+   opacity: 1,
+   scale: 1,
   },
  };
+
  return (
-  <motion.div
-   className="w-full h-[420px] flex flex-col items-center gap-1 group"
+  <m.div
+   className={cn(
+    "w-full h-[420px] flex flex-col items-center gap-1 group",
+    orientation === "horizontal" && "flex-row-reverse h-auto",
+    className
+   )}
    initial="default"
-   whileHover="animate"
-   exit="default">
-   <motion.div
-    className={`w-full rounded-xl overflow-hidden relative`}
-    variants={imgMotion}>
-    <Link href="/" className="w-full h-full">
-     <Image
-      src={img}
-      alt="Blog Post"
-      fill
-      objectFit="cover"
-      objectPosition="center"
-     />
+   whileHover="hover"
+   animate="animate"
+   exit="default"
+   variants={cardVariants}
+   transition={{ duration: 0.3 }}>
+   <m.div
+    className={cn(
+     "w-full h-[57%] max-h-[257px]",
+     orientation === "horizontal" && "!h-[200px] w-1/2"
+    )}
+    variants={imgMotion}
+    transition={{
+     type: "tween",
+     duration: 0.3,
+     ease: ["circIn", "circOut"],
+    }}>
+    <Link href={postLink} className="w-full h-full">
+     <Img src={img} alt="Blog Post" />
     </Link>
-   </motion.div>
-   <div className="bg-primary-foreground w-[95%] py-3 px-6 rounded-lg shadow-xl flex flex-col items-start overflow-hidden ring ring-primary/10 flex-1">
-    <Link href="/">
-     <h5 className="text-lg font-medium line-clamp-2">{title}</h5>
+   </m.div>
+   <div
+    className={cn(
+     "bg-background w-[95%] py-3 px-6 rounded-lg shadow-md flex flex-col items-start overflow-hidden ring ring-primary/10 flex-1",
+     orientation === "horizontal" && "h-[220px]"
+    )}>
+    <div className="flex items-center">
+     <span className="text-xs text-muted-foreground">{name}</span>
+     <DotIcon size={20} />
+     <span className="text-xs text-muted-foreground">{publishedDate}</span>
+    </div>
+    <Link href={postLink}>
+     <h5 className="text-lg font-medium line-clamp-2 max-w-sm">{title}</h5>
     </Link>
-    <span className="text-sm text-muted-foreground">{publishedDate}</span>
-    <p className="text-base text-muted-foreground my-2 overflow-hidden line-clamp-4">
+    <p className="text-base text-muted-foreground my-2 overflow-hidden line-clamp-12 w-full">
+     {subTitle}
+     {subTitle && (
+      <>
+       <br />
+       <br />
+      </>
+     )}
      {description}
     </p>
-    <MotionButton variant={"outline"} hoverEffect="shake" asChild>
-     <Link href="/">Read More</Link>
+    <MotionButton
+     variant={"outline"}
+     hoverEffect="shake"
+     asChild
+     mainClass="mt-auto">
+     <Link href={postLink}>Read More</Link>
     </MotionButton>
    </div>
-  </motion.div>
+  </m.div>
  );
 };
 

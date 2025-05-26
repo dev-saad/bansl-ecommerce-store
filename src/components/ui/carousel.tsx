@@ -8,7 +8,8 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AnimatePresence, HTMLMotionProps, motion } from "motion/react";
+import { AnimatePresence, HTMLMotionProps } from "motion/react";
+import * as m from "motion/react-m";
 import MotionButton from "../motion-elements/MotionButton";
 
 type CarouselApi = UseEmblaCarouselType[1];
@@ -170,16 +171,19 @@ function CarouselItem({ className, ...props }: React.ComponentProps<"div">) {
  );
 }
 
-function Gradient({ className, ...props }: HTMLMotionProps<"div">) {
- const { canScrollPrev, canScrollNext } = useCarousel();
+function Gradient({ className }: HTMLMotionProps<"div">) {
+ const { orientation, canScrollPrev, canScrollNext } = useCarousel();
  return (
   <AnimatePresence>
    {canScrollNext && (
-    <motion.div
+    <m.div
      className={cn(
-      "absolute w-20 h-full pointer-events-none duration-300",
+      "absolute pointer-events-none duration-300",
       className,
-      "right-0 top-0 bg-linear-to-l from-black/20 to-transparent"
+      "right-0 from-white to-transparent",
+      orientation === "horizontal"
+       ? "w-10 md:w-50 h-full bg-linear-to-l top-0"
+       : "h-10 md:h-50 w-full bg-linear-to-t bottom-0"
      )}
      initial={{
       opacity: 0,
@@ -191,15 +195,18 @@ function Gradient({ className, ...props }: HTMLMotionProps<"div">) {
       opacity: 0,
      }}
      key={1}
-     {...props}
+     //  {...props}
     />
    )}
    {canScrollPrev && (
-    <motion.div
+    <m.div
      className={cn(
-      "absolute w-20 h-full pointer-events-none duration-300",
+      "absolute pointer-events-none duration-300",
       className,
-      "left-0 top-0 bg-linear-to-r from-black/20 to-transparent"
+      "left-0 from-white to-transparent",
+      orientation === "horizontal"
+       ? "w-10 md:w-50 bg-linear-to-r h-full top-0"
+       : "h-10 md:h-50 bg-linear-to-b w-full top-0"
      )}
      initial={{
       opacity: 0,
@@ -211,7 +218,7 @@ function Gradient({ className, ...props }: HTMLMotionProps<"div">) {
       opacity: 0,
      }}
      key={2}
-     {...props}
+     //  {...props}
     />
    )}
   </AnimatePresence>
@@ -236,11 +243,11 @@ function CarouselPrevious({
      mainClass={cn(
       "absolute size-8 rounded-full z-10",
       orientation === "horizontal"
-       ? "top-1/2 -left-12 -translate-y-1/2"
+       ? "top-1/2 -left-3 -translate-y-1/2"
        : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
       className
      )}
-     className="cursor-pointer"
+     className="cursor-pointer max-md:size-8 max-sm:size-7"
      disabled={!canScrollPrev}
      onClick={scrollPrev}
      initial={{
@@ -280,11 +287,11 @@ function CarouselNext({
      mainClass={cn(
       "absolute size-8 rounded-full cursor-pointer z-10",
       orientation === "horizontal"
-       ? "top-1/2 -right-12 -translate-y-1/2"
+       ? "top-1/2 -right-2 -translate-y-1/2"
        : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
       className
      )}
-     className="cursor-pointer"
+     className="cursor-pointer max-md:size-8 max-sm:size-7"
      disabled={!canScrollNext}
      onClick={scrollNext}
      initial={{

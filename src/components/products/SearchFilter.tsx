@@ -1,9 +1,10 @@
 "use client";
 
-import { useUpdateSearch } from "@/hooks/updateParams";
+import { useBuildHref } from "@/hooks/useBuildHref";
+import { useDebounce } from "@/hooks/useDebounce";
 import { cn } from "@/lib/utils";
 import { XIcon } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
  Command,
@@ -16,12 +17,15 @@ import {
 
 const SearchFilter = ({ productNames }: { productNames: string[] }) => {
  const [searchTerm, setSearchTerm] = useState("");
- const searchParam = useSearchParams();
- useUpdateSearch("search", searchTerm);
+ const debounceInput = useDebounce(searchTerm, 300);
+ const router = useRouter();
+ const buildHref = useBuildHref();
  useEffect(() => {
-  setSearchTerm(searchParam.get("search") || "");
+  router.push(
+   buildHref("search", debounceInput, window.location.hash.replace(/^#/, ""))
+  );
   // eslint-disable-next-line react-hooks/exhaustive-deps
- }, []);
+ }, [debounceInput]);
  return (
   <Command className="h-fit">
    <CommandInput

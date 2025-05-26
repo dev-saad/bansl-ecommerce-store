@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 import {
  Tooltip,
@@ -12,9 +13,10 @@ interface Props {
  children: ReactNode;
  content: string;
  side?: "top" | "right" | "bottom" | "left";
+ className?: string;
 }
 
-const TooltipWrapper = ({ children, content, side }: Props) => {
+const TooltipWrapper = ({ children, content, side, className }: Props) => {
  return (
   <TooltipProvider>
    <Tooltip disableHoverableContent>
@@ -22,7 +24,7 @@ const TooltipWrapper = ({ children, content, side }: Props) => {
     <TooltipContent
      sideOffset={10}
      side={side}
-     className="z-[100]"
+     className={cn("z-[100]", className)}
      hideWhenDetached>
      <p>{content}</p>
     </TooltipContent>

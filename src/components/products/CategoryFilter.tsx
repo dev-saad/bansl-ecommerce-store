@@ -1,28 +1,32 @@
 "use client";
 
-import { useUpdateSearch } from "@/hooks/updateParams";
+import { useBuildHref } from "@/hooks/useBuildHref";
 import { cn } from "@/lib/utils";
 import { XIcon } from "lucide-react";
 import { AnimatePresence } from "motion/react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
 import MotionButton from "../motion-elements/MotionButton";
 
 const CategoryFilter = ({ categories }: { categories: string[] }) => {
- const [selectedCategory, setSelectedCategory] = useState("");
  const searchParams = useSearchParams();
- useUpdateSearch("category", selectedCategory, () => setSelectedCategory);
+ const buildHref = useBuildHref();
+ const categoryParam = searchParams.get("category");
+ // useUpdateSearch("category", selectedCategory, () => setSelectedCategory);
+ // useEffect(() => {
+ //  setSelectedCategory(searchParams.get("category") || "");
+ //  // eslint-disable-next-line react-hooks/exhaustive-deps
+ // }, []);
  return (
   <div className="w-full flex flex-col gap-3">
    <div className="flex items-center justify-between">
     <h5 className="font-medium mb-1">Category</h5>
     <AnimatePresence>
-     {selectedCategory && (
+     {categoryParam && (
       <MotionButton
        variant="ghost"
        size="icon"
        className="text-xs cursor-pointer"
-       onClick={() => setSelectedCategory("")}
        hoverEffect="none"
        initial={{
         scale: 0,
@@ -35,8 +39,11 @@ const CategoryFilter = ({ categories }: { categories: string[] }) => {
        }}
        transition={{
         type: "spring",
-       }}>
-       <XIcon />
+       }}
+       asChild>
+       <Link href={buildHref("category", "")}>
+        <XIcon />
+       </Link>
       </MotionButton>
      )}
     </AnimatePresence>
@@ -48,11 +55,11 @@ const CategoryFilter = ({ categories }: { categories: string[] }) => {
       size={"sm"}
       variant={"outline"}
       className={cn(
-       "cursor-pointer",
-       searchParams.get("category") === category && "ring-2"
+       "cursor-pointer text-foreground hover:text-primary",
+       categoryParam === category && "ring-2 text-primary"
       )}
-      onClick={() => setSelectedCategory(category)}>
-      {category}
+      asChild>
+      <Link href={buildHref("category", category)}>{category}</Link>
      </MotionButton>
     ))}
    </div>

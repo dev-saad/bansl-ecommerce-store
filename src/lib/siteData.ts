@@ -144,6 +144,10 @@ export const navMenus: {
   ],
  },
  {
+  name: "Blogs",
+  link: "/blogs",
+ },
+ {
   name: "About Us",
   link: "/",
  },

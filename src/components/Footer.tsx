@@ -63,7 +63,7 @@ const Footer = () => {
   },
  ];
  return (
-  <footer className="flex flex-col gap-10 pt-15 pb-10 bg-accent">
+  <footer className="flex flex-col gap-10 pt-15 pb-10 bg-accent/50 mt-30">
    <div className="container grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 py-0">
     <div className="col-span-2 sm:col-span-3 lg:col-span-2 flex flex-col gap-2">
      <Logo />
@@ -114,7 +114,12 @@ const Footer = () => {
     <p className="text-muted-foreground">Copyright © Bansl rights reserved.</p>
     <div className="flex gap-2 items-center">
      {socials.map(({ Icon, link, name }) => (
-      <MotionButton variant={"outline"} size={"icon"} key={name} asChild>
+      <MotionButton
+       variant={"outline"}
+       size={"icon"}
+       key={name}
+       className="text-foreground hover:text-primary"
+       asChild>
        <Link href={link}>
         <Icon />
        </Link>

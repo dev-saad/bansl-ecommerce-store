@@ -1,8 +1,7 @@
 "use client";
 
-import { useUpdateSearch } from "@/hooks/updateParams";
-import { useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useBuildHref } from "@/hooks/useBuildHref";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
  Select,
  SelectContent,
@@ -13,26 +12,44 @@ import {
 
 const SortFilter = () => {
  const searchParams = useSearchParams();
- const [sort, setSort] = useState("");
- const updateSort = (sortValue: string) => {
-  setSort(sortValue || "");
- };
- useUpdateSearch("sort", sort);
+ const buildHref = useBuildHref();
+ const router = useRouter();
 
- useEffect(() => {
-  updateSort(searchParams.get("sort") || "");
-  // eslint-disable-next-line react-hooks/exhaustive-deps
- }, []);
+ const onSortChange = (value: string) => {
+  router.push(buildHref("sort", value));
+ };
+
+ const sortItems = [
+  {
+   name: "Default",
+   value: "a-z",
+  },
+  {
+   name: "Latest Products",
+   value: "latest-products",
+  },
+  {
+   name: "Price low to high",
+   value: "asc",
+  },
+  {
+   name: "Price high to low",
+   value: "desc",
+  },
+ ];
  return (
-  <Select onValueChange={updateSort} value={sort || ""}>
+  <Select
+   onValueChange={onSortChange}
+   defaultValue={searchParams.get("sort") || ""}>
    <SelectTrigger className="w-[180px] cursor-pointer">
     <SelectValue placeholder="Sort by" />
    </SelectTrigger>
    <SelectContent>
-    <SelectItem value="a-z">Default</SelectItem>
-    <SelectItem value="latest-products">Latest Products</SelectItem>
-    <SelectItem value="asc">Price low to high</SelectItem>
-    <SelectItem value="desc">Price high to low</SelectItem>
+    {sortItems.map(({ name, value }) => (
+     <SelectItem key={value} value={value}>
+      {name}
+     </SelectItem>
+    ))}
    </SelectContent>
   </Select>
  );

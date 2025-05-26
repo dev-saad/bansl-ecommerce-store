@@ -15,4 +15,8 @@ export interface FinalProductsType {
  filteredProducts: ProductType[];
  categories: string[];
  names: string[];
+ productPerPage: number;
+ totalPages: number;
+ startIndex: number;
+ endIndex: number;
 }

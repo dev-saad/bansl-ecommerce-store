@@ -11,7 +11,7 @@ import { Input } from "@/components/ui/input";
 export default async function Home() {
  const topProducts = await getTopProducts();
  const popularProducts = await getPopularProducts();
- const blogs = await getBlogs();
+ const blogsData = await getBlogs();
 
  return (
   <div className="">
@@ -40,7 +40,7 @@ export default async function Home() {
     title="Our Blog"
     description="Stay updated with our latest articles, tips, and trends in furniture and home decor.">
     <GridCards showAllLink="/" gridClasses="pb-0">
-     {blogs.map((blog) => (
+     {blogsData.blogs.slice(1, 5).map((blog) => (
       <PostCard key={blog.id} {...blog} />
      ))}
     </GridCards>

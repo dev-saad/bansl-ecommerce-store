@@ -51,7 +51,7 @@ const Sidebar = () => {
         href={link}
         className={cn(
          buttonVariants({ variant: "link" }),
-         "w-full justify-start h-[52px] px-0"
+         "w-full justify-start h-[52px] px-0 text-foreground"
         )}>
         {name}
        </Link>

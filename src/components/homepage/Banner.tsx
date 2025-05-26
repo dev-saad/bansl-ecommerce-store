@@ -1,21 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
+import Img from "../Image";
 import MotionButton from "../motion-elements/MotionButton";
 import BannerCard from "./BannerCard";
 
 const Banner = () => {
  return (
   <section>
-   <div className="container flex items-center flex-col">
-    <div className="w-full aspect-6/6 sm:aspect-11/6 lg:aspect-14/6 relative rounded-xl overflow-hidden">
-     <div className="w-full h-full relative overflow-hidden">
-      <Image
-       src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-       alt="Banner Image"
-       fill
-       objectFit="cover"
-      />
-     </div>
+   <div className="container flex items-center flex-col pt-0">
+    <div className="w-full aspect-6/6 sm:aspect-11/6 lg:aspect-14/6 relative rounded-lg overflow-hidden">
+     <Img
+      src="https://images.unsplash.com/photo-1556228453-efd6c1ff04f6?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      alt="Banner Image"
+     />
      <div className="absolute top-0 left-0 w-full h-full bg-black/40" />
      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-white flex flex-col items-center w-full max-w-lg px-10">
       <h2 className="text-3xl lg:text-5xl font-bold">Welcome to Bansl</h2>
@@ -23,7 +19,7 @@ const Banner = () => {
        Your one-stop shop for all your furniture needs. Lorem Ipsum is simply
        dummy text of the printing and typesetting industry.
       </p>
-      <MotionButton variant="secondary" className="mt-6" asChild>
+      <MotionButton variant="default" className="mt-6" asChild>
        <Link href="/">Shop Now</Link>
       </MotionButton>
      </div>

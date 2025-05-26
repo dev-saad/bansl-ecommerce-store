@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { motion } from "motion/react";
+import * as m from "motion/react-m";
 import CategoryFilter from "./CategoryFilter";
 import SearchFilter from "./SearchFilter";
 
@@ -16,7 +16,7 @@ const Filters = ({
  className?: string;
 }) => {
  return (
-  <motion.div
+  <m.div
    className={cn(
     "flex-1 lg:max-w-1/6 min-w-[220px] h-fit flex flex-wrap lg:flex-col gap-3 lg:sticky top-30 pb-22",
     className
@@ -24,7 +24,7 @@ const Filters = ({
    {...props}>
    <SearchFilter productNames={names} />
    <CategoryFilter categories={categories} />
-  </motion.div>
+  </m.div>
  );
 };
 

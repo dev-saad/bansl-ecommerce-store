@@ -1,7 +1,9 @@
 "use client";
-import { motion, MotionProps, Transition } from "motion/react";
+import { MotionProps, Transition } from "motion/react";
+import * as m from "motion/react-m";
 import { Button } from "../ui/button";
 
+import { cn } from "@/lib/utils";
 import { Variants } from "framer-motion";
 import { ComponentProps, ReactNode } from "react";
 
@@ -19,7 +21,7 @@ interface Props {
   | undefined;
  size?: "default" | "sm" | "lg" | "icon" | null | undefined;
  asChild?: boolean;
- hoverEffect?: "shake" | "scale" | "none";
+ hoverEffect?: "shake" | "scale" | "remove" | "none";
  layoutId?: string;
  initial?: MotionProps["initial"];
  animate?: MotionProps["animate"];
@@ -31,7 +33,7 @@ interface Props {
 const MotionButton = ({
  motionVariants,
  children,
- hoverEffect,
+ hoverEffect = "scale",
  layoutId,
  initial,
  animate,
@@ -40,39 +42,41 @@ const MotionButton = ({
  mainClass,
  ...props
 }: Props & ComponentProps<"button">) => {
- const buttonHoverEffect =
-  hoverEffect === "shake"
-   ? {
-      rotate: [-1, 2, 0],
-      transition: {
-       duration: 0.2,
-       delay: 0.1,
-       repeat: 2,
-      },
-     }
-   : hoverEffect === "scale" || !hoverEffect
-   ? {
-      scale: 1.05,
-      transition: {
-       type: "spring",
-       stiffness: 400,
-       damping: 10,
-       duration: 0.3,
-      },
-     }
-   : hoverEffect === "none"
-   ? {}
-   : undefined;
+ const getButtonHoverEffect = () => {
+  switch (hoverEffect) {
+   case "shake":
+    return {
+     rotate: [-1, 2, 0],
+     transition: {
+      duration: 0.2,
+      delay: 0.1,
+      repeat: 2,
+     },
+    };
+   case "scale":
+    return {
+     scale: 1.05,
+     transition: {
+      type: "spring",
+      stiffness: 400,
+      damping: 10,
+      duration: 0.3,
+     },
+    };
+  }
+ };
+
+ const buttonHoverEffect = getButtonHoverEffect();
  return (
-  <motion.div
+  <m.div
    initial={initial}
    animate={animate}
    exit={exit}
    variants={motionVariants}
    layoutId={layoutId}
    transition={transition}
-   className={mainClass}>
-   <motion.div
+   className={cn("w-fit h-fit", mainClass)}>
+   <m.div
     whileHover={buttonHoverEffect}
     whileTap={{
      scale: 1,
@@ -86,10 +90,11 @@ const MotionButton = ({
       damping: 10,
       duration: 0.3,
      },
-    }}>
+    }}
+    className="w-fit h-fit">
     <Button {...props}>{children}</Button>
-   </motion.div>
-  </motion.div>
+   </m.div>
+  </m.div>
  );
 };
 

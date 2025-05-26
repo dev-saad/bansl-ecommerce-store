@@ -16,3 +16,6 @@ export function formatDate(date: string) {
 export const discountPercent = (offerPrice: number, price: number) => {
  return offerPrice ? Math.round(((price - offerPrice) / price) * 100) : 0;
 };
+
+export const slugify = (name: string) =>
+ name.toLowerCase().replace(/\s+/g, "-");

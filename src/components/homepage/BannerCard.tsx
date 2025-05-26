@@ -1,9 +1,9 @@
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { motion } from "motion/react";
-import Image from "next/image";
+import * as m from "motion/react-m";
 import Link from "next/link";
+import Img from "../Image";
 import MotionButton from "../motion-elements/MotionButton";
 
 interface Props {
@@ -46,36 +46,32 @@ const BannerCard = ({ image, title, description, link }: Props) => {
   },
  };
  return (
-  <motion.div
-   className="w-full h-36 relative rounded-xl overflow-hidden flex bg-primary-foreground p-2 shadow-lg ring ring-primary/10"
+  <m.div
+   className="w-full h-36 relative rounded-lg overflow-hidden flex bg-background p-2 shadow-lg ring ring-primary/10"
    initial="default"
    whileHover="hover"
    exit="default"
    variants={cardVariants}>
-   <div className="flex-1 max-w-2/5 aspect-square relative rounded-lg overflow-hidden">
-    <Image src={image} alt="Banner Image" fill objectFit="cover" />
-   </div>
+   <Img src={image} alt="Banner Image" className="flex-1 max-w-2/5" />
    <div className="flex flex-col flex-1 items-center justify-center px-3">
     <h4 className="text-xl text-center">{title}</h4>
-    <motion.div
-     variants={contentVariants}
-     className="flex flex-col items-center">
-     <motion.p
+    <m.div variants={contentVariants} className="flex flex-col items-center">
+     <m.p
       className="text-center max-w-46 text-sm text-muted-foreground"
       variants={contentItem}>
       {description}
-     </motion.p>
-     <motion.div variants={contentItem} className="mt-3">
+     </m.p>
+     <m.div variants={contentItem} className="mt-3">
       <MotionButton className="" asChild>
        <Link href={link} className="">
         Browse
         <ArrowRight className="" />
        </Link>
       </MotionButton>
-     </motion.div>
-    </motion.div>
+     </m.div>
+    </m.div>
    </div>
-  </motion.div>
+  </m.div>
  );
 };
 

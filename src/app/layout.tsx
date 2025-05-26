@@ -1,5 +1,6 @@
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { domMax, LazyMotion, MotionConfig } from "motion/react";
 import type { Metadata } from "next";
 import { Geist, Montserrat } from "next/font/google";
 import "./globals.css";
@@ -24,12 +25,16 @@ export default function RootLayout({
  children: React.ReactNode;
 }>) {
  return (
-  <html lang="en" className="no-scrollbar">
+  <html lang="en" className="no-scrollbar scroll-smooth">
    <body
-    className={`${geistSans.variable} ${montserrat.variable} font-(--font-montserrat-sans) antialiased !pt-[141px] `}>
-    <Header />
-    {children}
-    <Footer />
+    className={`${geistSans.variable} ${montserrat.variable} font-(--font-montserrat-sans) antialiased !pt-[141px]`}>
+    <MotionConfig reducedMotion="user">
+     <LazyMotion features={domMax}>
+      <Header />
+      {children}
+      <Footer />
+     </LazyMotion>
+    </MotionConfig>
    </body>
   </html>
  );
