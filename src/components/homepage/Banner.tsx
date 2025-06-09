@@ -41,32 +41,6 @@ const Banner = ({ products }: { products: ProductType[] }) => {
      </div>
      <BannerProducts products={products} className="hidden lg:flex" />
     </div>
-    {/* <div className="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-grid -mt-[3%] px-5 lg:px-5">
-     <BannerCard
-      image="/images/bannerCard1.jpg"
-      title="Tables"
-      description="Fully furnished table for your house"
-      link="/"
-     />
-     <BannerCard
-      image="/images/bannerCard2.jpg"
-      title="Mirrors"
-      description="Buy it and just stare at your face"
-      link="/"
-     />
-     <BannerCard
-      image="/images/bannerCard3.jpg"
-      title="Dinning Tables"
-      description="Get your and eat comfortably"
-      link="/"
-     />
-     <BannerCard
-      image="/images/bannerCard4.jpg"
-      title="Wardrobes"
-      description="Get it to store your clothes and Accessories"
-      link="/"
-     />
-    </div> */}
    </div>
   </section>
  );

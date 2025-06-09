@@ -25,7 +25,7 @@ const NavMenu = () => {
         <NavigationMenuLink
          className={cn(
           navigationMenuTriggerStyle(),
-          basePath === menu.link && "bg-primary-foreground text-primary"
+          basePath === menu.link && "bg-primary/5 text-primary"
          )}>
          {"name" in menu && menu.name}
         </NavigationMenuLink>
@@ -36,7 +36,7 @@ const NavMenu = () => {
          <NavigationMenuTrigger
           className={cn(
            "cursor-pointer",
-           basePath === menu.link && "bg-primary-foreground text-primary"
+           basePath === menu.link && "bg-primary/5 text-primary"
           )}>
           {menu.name}
          </NavigationMenuTrigger>

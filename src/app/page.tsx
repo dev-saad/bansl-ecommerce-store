@@ -6,6 +6,7 @@ import {
 } from "@/actions/getProducts";
 import GridCards from "@/components/GridCards";
 import Banner from "@/components/homepage/Banner";
+import BannerCard from "@/components/homepage/BannerCard";
 import MotionButton from "@/components/motion-elements/MotionButton";
 import PostCard from "@/components/PostCard";
 import ProductCard from "@/components/ProductCard";
@@ -33,6 +34,32 @@ export default async function Home() {
  return (
   <div className="">
    <Banner {...products} />
+   <Section contentClasses="w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-grid px-5 lg:px-5">
+    <BannerCard
+     image="/images/bannerCard1.jpg"
+     title="Tables"
+     description="Fully furnished table for your house"
+     link="/"
+    />
+    <BannerCard
+     image="/images/bannerCard2.jpg"
+     title="Mirrors"
+     description="Buy it and just stare at your face"
+     link="/"
+    />
+    <BannerCard
+     image="/images/bannerCard3.jpg"
+     title="Dinning Tables"
+     description="Get your and eat comfortably"
+     link="/"
+    />
+    <BannerCard
+     image="/images/bannerCard4.jpg"
+     title="Wardrobes"
+     description="Get it to store your clothes and Accessories"
+     link="/"
+    />
+   </Section>
    <Section
     title="Top Rated"
     description="Explore our collection of top-rated furniture, handpicked for quality and

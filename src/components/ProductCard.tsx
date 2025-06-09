@@ -48,7 +48,7 @@ const ProductCard = (
    opacity: 1,
    height: "auto",
    transition: {
-    staggerChildren: 0.2,
+    staggerChildren: 0.1,
     delayChildren: 0.2,
    },
   },
@@ -188,7 +188,7 @@ const ProductCard = (
        </div>
        <m.div
         className={cn(
-         "flex gap-3 @xl:gap-1 sm:gap-1 md:gap-3 @2xl:gap-3 [&_button]:cursor-pointer will-change-transform",
+         "flex gap-3 @xl:gap-1 sm:gap-1 md:gap-3 @2xl:gap-3 [&_button]:cursor-pointer will-change-transform w-full",
          isTouch && "!h-auto !opacity-100"
         )}
         variants={cardButtonsWrapVariants}
@@ -210,26 +210,14 @@ const ProductCard = (
          layoutId={`addToCart-${name}-${id}`}
          mainClass={cn(
           isTouch &&
-           "!opacity-100 !transform !translate-y-0 will-change-transform"
+           "!opacity-100 !transform !translate-y-0 will-change-transform",
+          "w-full flex-1"
          )}
+         className="w-full"
          onClick={() => handleAddToCart({ ...product, quantity: 1 })}>
          <ShoppingCartIcon />
          Add to Cart
         </MotionButton>
-        <TooltipWrapper content="Quick view" side="right">
-         <MotionButton
-          motionVariants={cardButtonVariants}
-          variant="outline"
-          size={"icon"}
-          asChild
-          mainClass={cn(isTouch && "!opacity-100 !transform !translate-y-0")}
-          // onClick={() => setShowPopover(true)}
-         >
-          <Link href={`#${id}`} scroll={false}>
-           <EyeIcon />
-          </Link>
-         </MotionButton>
-        </TooltipWrapper>
        </m.div>
       </m.div>
      </m.div>
@@ -260,6 +248,20 @@ const ProductCard = (
         </MotionButton>
        </TooltipWrapper>
       </m.div>
+      <TooltipWrapper content="Quick view" side="right">
+       <MotionButton
+        motionVariants={cardButtonVariants}
+        variant="outline"
+        size={"icon"}
+        asChild
+        mainClass={cn(isTouch && "!opacity-100 !transform !translate-y-0")}
+        // onClick={() => setShowPopover(true)}
+       >
+        <Link href={`#${id}`} scroll={false}>
+         <EyeIcon />
+        </Link>
+       </MotionButton>
+      </TooltipWrapper>
      </m.div>
      <Badge className="absolute top-4 left-4 z-10">
       <Star />

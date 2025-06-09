@@ -23,7 +23,7 @@ const Filters = ({
  const isDesktop = useBreakpoint(breakpoints.LG);
 
  return (
-  <div className="lg:max-w-1/6 min-w-[220px]">
+  <div className="lg:max-w-1/6 min-w-[200px]">
    {isDesktop ? (
     <FiltersInputs
      names={names}
