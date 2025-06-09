@@ -13,6 +13,14 @@ const nextConfig = {
     protocol: "https",
     hostname: "assets.aceternity.com",
    },
+   {
+    protocol: "https",
+    hostname: "cdn.dribbble.com",
+   },
+   {
+    protocol: "https",
+    hostname: "wvxxlssoccbctxspmtyy.supabase.co",
+   },
   ],
  },
  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],

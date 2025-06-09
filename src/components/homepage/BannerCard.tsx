@@ -47,7 +47,7 @@ const BannerCard = ({ image, title, description, link }: Props) => {
  };
  return (
   <m.div
-   className="w-full h-36 relative rounded-lg overflow-hidden flex bg-background p-2 shadow-lg ring ring-primary/10"
+   className="w-full h-36 relative rounded-lg overflow-hidden flex bg-background p-2 shadow-lg ring-2 ring-primary-foreground hover:ring-primary/50 duration-300 transition-shadow"
    initial="default"
    whileHover="hover"
    exit="default"

@@ -91,7 +91,7 @@ const Footer = () => {
     {footerLinks.map(({ title, links }) => {
      return (
       <div key={title} className="flex flex-col items-start">
-       <h3 className="text-lg font-semibold mb-2">{title}</h3>
+       <h3 className="text-lg font-medium mb-2">{title}</h3>
        {links.map(({ name, link }) => {
         return (
          <Link

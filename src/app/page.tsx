@@ -1,5 +1,9 @@
 import { getBlogs } from "@/actions/getBlogs";
-import { getPopularProducts, getTopProducts } from "@/actions/getProducts";
+import {
+ getPopularProducts,
+ getProducts,
+ getTopProducts,
+} from "@/actions/getProducts";
 import GridCards from "@/components/GridCards";
 import Banner from "@/components/homepage/Banner";
 import MotionButton from "@/components/motion-elements/MotionButton";
@@ -12,17 +16,37 @@ export default async function Home() {
  const topProducts = await getTopProducts();
  const popularProducts = await getPopularProducts();
  const blogsData = await getBlogs();
-
+ const products = await getProducts({ numberOfProducts: 10 });
+ const staggerContainer = {
+  initial: {
+   opacity: 0,
+  },
+  animate: {
+   opacity: 1,
+   transition: {
+    staggerChildren: 0.2,
+    type: "tween",
+    duration: 0.5,
+   },
+  },
+ };
  return (
   <div className="">
-   <Banner />
+   <Banner {...products} />
    <Section
     title="Top Rated"
     description="Explore our collection of top-rated furniture, handpicked for quality and
       style to elevate your living spaces.">
-    <GridCards showAllLink="/products">
-     {topProducts.map((product) => (
-      <ProductCard key={product.id} {...product} />
+    <GridCards
+     showAllLink="/products"
+     initial="initial"
+     whileInView="animate"
+     variants={staggerContainer}
+     viewport={{
+      once: true,
+     }}>
+     {topProducts.map((product, index) => (
+      <ProductCard {...product} key={product.id} index={index + 1} />
      ))}
     </GridCards>
    </Section>
@@ -30,18 +54,32 @@ export default async function Home() {
     title="Most Popular"
     description="Explore our collection of most-popular furniture, handpicked for quality and
       style to elevate your living spaces.">
-    <GridCards>
-     {popularProducts.map((product) => (
-      <ProductCard key={product.id} {...product} />
+    <GridCards
+     initial="initial"
+     whileInView="animate"
+     variants={staggerContainer}
+     viewport={{
+      once: true,
+     }}>
+     {popularProducts.map((product, index) => (
+      <ProductCard key={product.id} {...product} index={index + 1} />
      ))}
     </GridCards>
    </Section>
    <Section
     title="Our Blog"
     description="Stay updated with our latest articles, tips, and trends in furniture and home decor.">
-    <GridCards showAllLink="/" gridClasses="pb-0">
-     {blogsData?.blogs?.slice(1, 5).map((blog) => (
-      <PostCard key={blog.id} {...blog} />
+    <GridCards
+     showAllLink="/blogs"
+     gridClasses="pb-0"
+     initial="initial"
+     whileInView="animate"
+     variants={staggerContainer}
+     viewport={{
+      once: true,
+     }}>
+     {blogsData?.blogs?.slice(1, 5).map((blog, index) => (
+      <PostCard key={blog.id} {...blog} index={index + 1} />
      ))}
     </GridCards>
    </Section>

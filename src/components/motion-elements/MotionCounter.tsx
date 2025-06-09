@@ -24,7 +24,11 @@ const MotionCounter = ({ children, value }: MotionCounterProps) => {
    }
   );
  }, [animate, value, counterRef]);
- return <div ref={counterRef}>{children}</div>;
+ return (
+  <div ref={counterRef} className="will-change-transform">
+   {children}
+  </div>
+ );
 };
 
 export default MotionCounter;

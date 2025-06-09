@@ -1,46 +1,112 @@
 "use client";
 
-import { breakpoints } from "@/enums/screenSizes";
-import { useBreakpoint } from "@/hooks/breakpoints";
+import { getProducts } from "@/actions/getProducts";
 import { useScrollDirection } from "@/hooks/scroll";
+import { currency } from "@/lib/config";
 import { contacts, socials } from "@/lib/siteData";
 import { cn } from "@/lib/utils";
-import { DropdownMenu } from "@radix-ui/react-dropdown-menu";
-import { LucideShoppingCart, SearchIcon, User2Icon } from "lucide-react";
+import { useCartStore } from "@/store/cartStore";
+import { ProductType } from "@/types/product";
+import {
+ CreditCard,
+ HeartIcon,
+ LifeBuoy,
+ LogInIcon,
+ LogOutIcon,
+ LucideShoppingCart,
+ ReceiptText,
+ SearchIcon,
+ Settings,
+ User,
+ User2Icon,
+ UserIcon,
+ UserPlus,
+} from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Counter from "./Counter";
+import Img from "./Image";
 import Logo from "./Logo";
 import MotionButton from "./motion-elements/MotionButton";
 import NavMenu from "./NavMenu";
 import Sidebar from "./Sidebar";
 import { Button, buttonVariants } from "./ui/button";
 import {
+ CommandDialog,
+ CommandEmpty,
+ CommandGroup,
+ CommandInput,
+ CommandItem,
+ CommandList,
+ CommandSeparator,
+} from "./ui/command";
+import {
+ DropdownMenu,
  DropdownMenuContent,
  DropdownMenuItem,
+ DropdownMenuLabel,
+ DropdownMenuSeparator,
  DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Input } from "./ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
+import { Separator } from "./ui/separator";
+import {
+ Sheet,
+ SheetContent,
+ SheetFooter,
+ SheetHeader,
+ SheetTitle,
+ SheetTrigger,
+} from "./ui/sheet";
 
 const Header = () => {
  const [showSearch, setShowSearch] = useState(false);
  const logoRef = useRef<HTMLDivElement>(null);
- const isDesktop = useBreakpoint(breakpoints.LG);
- const searchVariants = {
-  hidden: {
-   maxWidth: "2.25rem",
-   opacity: 0,
-  },
-  visible: {
-   maxWidth: "14rem",
-   width: isDesktop ? "14rem" : "12rem",
-   opacity: 1,
-  },
- };
-
+ const [products, setProducts] = useState<ProductType[]>();
+ const [searchValue, setSearchValue] = useState("");
  const { isScrolled } = useScrollDirection();
+ const items = useCartStore((state) => state.items);
+ const removeFromCart = useCartStore((state) => state.removeFromCart);
+ const updateQuantity = useCartStore((state) => state.updateQuantity);
+ const subtotal = useCartStore((state) => state.subtotal());
+ const cartOpen = useCartStore((state) => state.cartOpen);
+ const setCartOpen = useCartStore((state) => state.setCartOpen);
+
+ useEffect(() => {
+  const fetchProducts = async () => {
+   const { products } = await getProducts({ search: searchValue });
+   setProducts(products);
+  };
+  fetchProducts();
+ }, [searchValue]);
+
+ const profileLinks = [
+  {
+   name: "Profile",
+   Icon: UserIcon,
+   link: "/profile",
+  },
+  {
+   name: "Orders",
+   Icon: ReceiptText,
+   link: "/orders",
+  },
+  {
+   name: "Wishlist",
+   Icon: HeartIcon,
+   link: "/wishlist",
+  },
+  {
+   name: "Help",
+   Icon: LifeBuoy,
+   link: "/help",
+  },
+  {
+   name: "Log Out",
+   Icon: LogOutIcon,
+  },
+ ];
 
  return (
   <m.header
@@ -136,7 +202,7 @@ const Header = () => {
      duration: 0.3,
     }}>
     <m.div
-     className="h-full flex items-center flex-wrap ml-auto "
+     className="h-full flex items-center flex-wrap ml-auto gap-1"
      animate={
       isScrolled
        ? {
@@ -163,32 +229,65 @@ const Header = () => {
      <NavMenu />
      <div className="flex items-center gap-2 ml-auto">
       <div className="flex relative pl-1 gap-1">
-       <m.div
-        variants={searchVariants}
-        initial={"hidden"}
-        animate={showSearch ? "visible" : "hidden"}
-        className=""
-        transition={{
-         type: "tween",
-         duration: 0.3,
-         ease: ["easeIn", "easeOut"],
-        }}>
-        <Input
-         onBlur={() => setShowSearch(false)}
-         onFocus={() => setShowSearch(true)}
-         className="max-w-full"
-         placeholder="Search for what you need"
-        />
-       </m.div>
        <Button
-        variant={showSearch ? "secondary" : "ghost"}
+        variant="ghost"
         size={"icon"}
-        className={`absolute right-0 cursor-pointer`}
-        onClick={() => setShowSearch(true)}
-        onFocus={() => setShowSearch(true)}
-        onBlur={() => setShowSearch(false)}>
+        className={cn(
+         "cursor-pointer",
+         showSearch && "bg-primary-foreground text-primary"
+        )}
+        onClick={() => setShowSearch(true)}>
         <SearchIcon />
        </Button>
+       {/* <AnimatePresence>
+        {showSearch && (
+      
+        )}
+       </AnimatePresence> */}
+       <CommandDialog open={showSearch} onOpenChange={setShowSearch}>
+        <CommandInput
+         placeholder="Type a command or search..."
+         onValueChange={(value) => setSearchValue(value)}
+        />
+        <CommandList>
+         <CommandEmpty>No results found.</CommandEmpty>
+         <CommandGroup heading="Products">
+          {products?.map((product) => (
+           <CommandItem
+            key={product.id}
+            value={`${product.name} ${product.id}`}
+            className="hover:!bg-primary-foreground">
+            <Img
+             src={product.image_path}
+             className="min-w-10 w-15 aspect-square"
+             alt="Product Img"
+            />
+            <div className="flex flex-col w-fit">
+             <span className="text-base font-medium">{product.name}</span>
+             <p className="line-clamp-2 text-sm text-muted-foreground">
+              {product.description}
+             </p>
+            </div>
+           </CommandItem>
+          ))}
+         </CommandGroup>
+         <CommandSeparator />
+         <CommandGroup heading="User">
+          <CommandItem>
+           <User />
+           <span>Profile</span>
+          </CommandItem>
+          <CommandItem>
+           <CreditCard />
+           <span>Orders</span>
+          </CommandItem>
+          <CommandItem>
+           <Settings />
+           <span>Settings</span>
+          </CommandItem>
+         </CommandGroup>
+        </CommandList>
+       </CommandDialog>
       </div>
       <div>
        <DropdownMenu>
@@ -197,23 +296,118 @@ const Header = () => {
           <User2Icon />
          </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-         <DropdownMenuItem>Login</DropdownMenuItem>
-         <DropdownMenuItem>Sign Up</DropdownMenuItem>
+        <DropdownMenuContent align="end" className="w-50">
+         <DropdownMenuLabel>My Account</DropdownMenuLabel>
+         {profileLinks.map(({ name, Icon, link }) => (
+          <DropdownMenuItem key={name} asChild>
+           <Link href={link || ""}>
+            <Icon />
+            {name}
+           </Link>
+          </DropdownMenuItem>
+         ))}
+         <DropdownMenuSeparator />
+         <DropdownMenuItem>
+          <LogInIcon />
+          Login
+         </DropdownMenuItem>
+         <DropdownMenuItem>
+          <UserPlus />
+          Sign Up
+         </DropdownMenuItem>
         </DropdownMenuContent>
        </DropdownMenu>
       </div>
       <div>
-       <Popover>
-        <PopoverTrigger asChild>
+       <Sheet open={cartOpen} onOpenChange={setCartOpen}>
+        <SheetTrigger asChild>
          <Button variant={"ghost"} size={"icon"} className="cursor-pointer">
           <LucideShoppingCart />
          </Button>
-        </PopoverTrigger>
-        <PopoverContent align="end">
-         Place content for the popover here.
-        </PopoverContent>
-       </Popover>
+        </SheetTrigger>
+        <SheetContent side="right" className="sm:max-w-lg">
+         <SheetHeader>
+          <SheetTitle className="text-2xl">Shopping cart</SheetTitle>
+         </SheetHeader>
+         <Separator />
+         <div className="flex flex-col gap-5 pt-3 px-6 divide-y overflow-y-auto flex-1">
+          <AnimatePresence>
+           {items.length > 0 ? (
+            items.map((item) => (
+             <m.div
+              className="flex gap-4 pb-5"
+              key={item.id}
+              initial={{
+               opacity: 0,
+               x: 20,
+              }}
+              animate={{
+               opacity: 1,
+               x: 0,
+              }}
+              exit={{
+               opacity: 0,
+               x: 20,
+              }}>
+              <Img src={item.img} alt={item.name} className="w-20 h-22" />
+              <div className="flex-1 h-full flex justify-between">
+               <div className="h-full flex flex-col gap-3">
+                <p className="text-xl font-medium">{item.name}</p>
+                <Counter
+                 size="sm"
+                 defaultQuantity={item.quantity}
+                 onQuantityChange={(qty) => updateQuantity(item.id, qty)}
+                />
+               </div>
+               <div className="h-full flex flex-col items-end justify-between">
+                <span className="text-base font-medium mt-1">
+                 {currency}
+                 {item.price}
+                </span>
+                <Button
+                 variant="ghost"
+                 onClick={() => removeFromCart(item.id)}
+                 className="cursor-pointer">
+                 Remove
+                </Button>
+               </div>
+              </div>
+             </m.div>
+            ))
+           ) : (
+            <div className="h-full flex justify-center items-center">
+             <p className="text-center">
+              You haven&apos;t added any products to your cart
+             </p>
+            </div>
+           )}
+          </AnimatePresence>
+         </div>
+         <SheetFooter className="border-t gap-4">
+          <div>
+           <div className="flex w-full justify-between">
+            <h4 className="text-lg font-medium">Subtotal</h4>
+            <span className="font-medium">
+             {currency}
+             {subtotal}
+            </span>
+           </div>
+           <p className="text-muted-foreground">
+            Shipping and taxes calculated at checkout.
+           </p>
+          </div>
+          <MotionButton
+           className="w-full cursor-pointer"
+           disabled={items.length < 1}
+           size="lg"
+           mainClass="w-full"
+           onClick={() => setCartOpen(false)}
+           asChild>
+           <Link href="/checkout">Checkout</Link>
+          </MotionButton>
+         </SheetFooter>
+        </SheetContent>
+       </Sheet>
       </div>
      </div>
     </m.div>

@@ -11,7 +11,7 @@ export async function getBlogs(page: string = "1"): Promise<{
 }> {
  try {
   const response = await fetch(
-   `${process.env.NEXT_PUBLIC_BASE_URL}/api/blogs?page=${page}`,
+   `${process.env.NEXT_PUBLIC_BASE_BLOG_URL}/api/blogs?page=${page}`,
    {
     cache: "force-cache", // Ensures fresh data on every request
    }
@@ -39,7 +39,7 @@ export async function getLatestBlogs(): Promise<{
 }> {
  try {
   const response = await fetch(
-   `${process.env.NEXT_PUBLIC_BASE_URL}/api/blogs/latest`,
+   `${process.env.NEXT_PUBLIC_BASE_BLOG_URL}/api/blogs/latest`,
    { cache: "no-store" }
   );
 
@@ -60,7 +60,7 @@ export async function getLatestBlogs(): Promise<{
 export const getBlogsById = async (id: string): Promise<BlogType> => {
  try {
   const response = await fetch(
-   `${process.env.NEXT_PUBLIC_BASE_URL}/api/blogs/${id}`,
+   `${process.env.NEXT_PUBLIC_BASE_BLOG_URL}/api/blogs/${id}`,
    { cache: "no-store" }
    // { next: { revalidate: 60 * 60 * 24 } }
   );

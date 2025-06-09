@@ -22,19 +22,23 @@ const SortFilter = () => {
  const sortItems = [
   {
    name: "Default",
-   value: "a-z",
+   value: "name_asc",
   },
   {
    name: "Latest Products",
-   value: "latest-products",
+   value: "newest",
+  },
+  {
+   name: "Feature Products",
+   value: "oldest",
   },
   {
    name: "Price low to high",
-   value: "asc",
+   value: "price_asc",
   },
   {
    name: "Price high to low",
-   value: "desc",
+   value: "price_desc",
   },
  ];
  return (

@@ -1,6 +1,7 @@
 import { navMenus } from "@/lib/siteData";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
  NavigationMenu,
  NavigationMenuContent,
@@ -12,6 +13,8 @@ import {
 } from "./ui/navigation-menu";
 
 const NavMenu = () => {
+ const pathname = usePathname();
+ const basePath = "/" + pathname.split("/")[1];
  return (
   <NavigationMenu className="hidden lg:flex">
    <NavigationMenuList>
@@ -19,19 +22,31 @@ const NavMenu = () => {
      <NavigationMenuItem key={menu.name}>
       {!menu.dropDownItems ? (
        <Link href={menu.link || "/"} passHref>
-        <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+        <NavigationMenuLink
+         className={cn(
+          navigationMenuTriggerStyle(),
+          basePath === menu.link && "bg-primary-foreground text-primary"
+         )}>
          {"name" in menu && menu.name}
         </NavigationMenuLink>
        </Link>
       ) : (
        <>
         <Link href={menu.link} passHref>
-         <NavigationMenuTrigger className="cursor-pointer">
+         <NavigationMenuTrigger
+          className={cn(
+           "cursor-pointer",
+           basePath === menu.link && "bg-primary-foreground text-primary"
+          )}>
           {menu.name}
          </NavigationMenuTrigger>
         </Link>
         <NavigationMenuContent>
-         <div className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+         <div
+          className={cn(
+           "grid w-[400px] gap-3 p-4 md:w-[500px] grid-cols-2 lg:w-[600px]",
+           menu.name === "Categories" && "grid-cols-3"
+          )}>
           {menu.dropDownItems?.map(({ link, name, description, Icon }) => (
            <Link href={link || "/"} passHref key={name} className="w-full">
             <NavigationMenuLink

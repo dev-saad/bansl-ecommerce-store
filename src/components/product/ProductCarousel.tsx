@@ -15,7 +15,8 @@ import {
  Gradient,
 } from "../ui/carousel";
 
-const ProductCarousel = ({ images }: ProductType) => {
+const ProductCarousel = ({ image_path }: ProductType) => {
+ const images = Array.isArray(image_path) ? image_path : [image_path];
  const [activeImg, setActiveImg] = useState(images[0]);
  return (
   <div className="w-full flex flex-col gap-2">
@@ -24,7 +25,7 @@ const ProductCarousel = ({ images }: ProductType) => {
      src={activeImg}
      key={activeImg}
      alt="Product Image"
-     className="w-full aspect-17/12 lg:aspect-16/12"
+     className="w-full aspect-17/12 lg:aspect-14/12"
      initial={{ y: -10, opacity: 0 }}
      animate={{ y: 0, opacity: 1 }}
      exit={{ y: -10, opacity: 0 }}

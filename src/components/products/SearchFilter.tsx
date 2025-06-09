@@ -4,7 +4,7 @@ import { useBuildHref } from "@/hooks/useBuildHref";
 import { useDebounce } from "@/hooks/useDebounce";
 import { cn } from "@/lib/utils";
 import { XIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
  Command,
@@ -20,6 +20,10 @@ const SearchFilter = ({ productNames }: { productNames: string[] }) => {
  const debounceInput = useDebounce(searchTerm, 300);
  const router = useRouter();
  const buildHref = useBuildHref();
+ const searchParams = useSearchParams();
+ useEffect(() => {
+  setSearchTerm(searchParams.get("search") || "");
+ }, []);
  useEffect(() => {
   router.push(
    buildHref("search", debounceInput, window.location.hash.replace(/^#/, ""))

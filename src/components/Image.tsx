@@ -17,11 +17,17 @@ const Img = ({
  return (
   <m.div
    className={cn(
-    "w-full h-full rounded-lg overflow-hidden relative",
+    "w-full h-full rounded-md overflow-hidden relative",
     className
    )}
    {...props}>
-   <Image src={src} alt={alt} fill className="object-cover object-center" />
+   <Image
+    src={src}
+    alt={alt}
+    fill
+    sizes="(max-width: 768px) 100vw, 50vw"
+    className="object-cover object-center"
+   />
   </m.div>
  );
 };

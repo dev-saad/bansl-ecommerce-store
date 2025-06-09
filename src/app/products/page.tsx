@@ -1,15 +1,10 @@
 import { getProducts } from "@/actions/getProducts";
 import CustomPagination from "@/components/CustomPagination";
-import MotionButton from "@/components/motion-elements/MotionButton";
 import Filters from "@/components/products/Filters";
 import ProductList from "@/components/products/ProductList";
 import SortFilter from "@/components/products/SortFilter";
-import {
- Popover,
- PopoverContent,
- PopoverTrigger,
-} from "@/components/ui/popover";
-import { FilterIcon } from "lucide-react";
+import { productCategories } from "@/lib/siteData";
+import { capitalize } from "@/lib/utils";
 import { redirect } from "next/navigation";
 
 const ProductsPage = async ({
@@ -23,7 +18,17 @@ const ProductsPage = async ({
  }>;
 }) => {
  const { search, sort, page, category } = await searchParams;
- const products = await getProducts(category, search, sort, page);
+ const { products, total } = await getProducts({
+  category,
+  search,
+  sort,
+  page,
+ });
+ const productNames = Array.from(
+  new Set(products.map((product) => capitalize(product.name)))
+ );
+ const totalPages = Math.ceil(total / products.length);
+
  if (!page) {
   redirect("/products?page=1");
  }
@@ -31,35 +36,18 @@ const ProductsPage = async ({
   <section>
    <div className="container max-sm:py-10">
     <div className="flex flex-col gap-8">
-     <div className="w-full flex justify-between items-center px-4 py-3 ring ring-primary/10 rounded-lg">
+     <div className="w-full flex justify-between items-center px-4 py-3 ring ring-primary/10 rounded-md">
       <span>
-       Showing {products.startIndex + 1}-{products.endIndex} of{" "}
-       {products.filteredProducts.length} results
+       Showing {(Number(page) - 1) * products.length + 1}-
+       {Number(page) * products.length} of {total} results
       </span>
       <SortFilter />
      </div>
      <div className="flex flex-col items-start lg:flex-row gap-6">
-      <Filters
-       names={products?.names}
-       categories={products?.categories}
-       className="hidden lg:flex"
-      />
-      <div className="block lg:hidden">
-       <Popover>
-        <PopoverTrigger>
-         <MotionButton variant="secondary" className="cursor-pointer">
-          <FilterIcon />
-          Filters
-         </MotionButton>
-        </PopoverTrigger>
-        <PopoverContent align="start">
-         <Filters names={products?.names} categories={products?.categories} />
-        </PopoverContent>
-       </Popover>
-      </div>
+      <Filters names={productNames} categories={productCategories} />
       <div className="flex flex-col w-full gap-10">
-       <ProductList products={products.products} />
-       <CustomPagination totalPages={products.totalPages} />
+       <ProductList products={products} />
+       <CustomPagination totalPages={totalPages} />
       </div>
      </div>
     </div>

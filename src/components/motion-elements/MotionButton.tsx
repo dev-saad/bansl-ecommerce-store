@@ -55,7 +55,7 @@ const MotionButton = ({
     };
    case "scale":
     return {
-     scale: 1.05,
+     scale: 1.03,
      transition: {
       type: "spring",
       stiffness: 400,
@@ -91,7 +91,7 @@ const MotionButton = ({
       duration: 0.3,
      },
     }}
-    className="w-fit h-fit ">
+    className="w-full h-full ">
     <Button {...props}>{children}</Button>
    </m.div>
   </m.div>

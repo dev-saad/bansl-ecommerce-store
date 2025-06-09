@@ -5,9 +5,12 @@ export function cn(...inputs: ClassValue[]) {
  return twMerge(clsx(inputs));
 }
 
-export function formatDate(date: string) {
- return new Date(date).toLocaleDateString("en-US", {
-  day: "numeric",
+export function formatDate(date: Date | undefined) {
+ if (!date) {
+  return "";
+ }
+ return date.toLocaleDateString("en-US", {
+  day: "2-digit",
   month: "long",
   year: "numeric",
  });
@@ -19,3 +22,7 @@ export const discountPercent = (offerPrice: number, price: number) => {
 
 export const slugify = (name: string) =>
  name.toLowerCase().replace(/\s+/g, "-");
+
+export const capitalize = (val: string) => {
+ return String(val).charAt(0).toUpperCase() + String(val).slice(1);
+};

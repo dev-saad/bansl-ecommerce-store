@@ -24,7 +24,8 @@ const TooltipWrapper = ({ children, content, side, className }: Props) => {
     <TooltipContent
      sideOffset={10}
      side={side}
-     className={cn("z-[100]", className)}
+     className={cn("z-[100] !pointer-events-none", className)}
+     aria-disabled="true"
      hideWhenDetached>
      <p>{content}</p>
     </TooltipContent>

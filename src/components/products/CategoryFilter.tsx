@@ -1,7 +1,7 @@
 "use client";
 
 import { useBuildHref } from "@/hooks/useBuildHref";
-import { cn } from "@/lib/utils";
+import { capitalize, cn } from "@/lib/utils";
 import { XIcon } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import Link from "next/link";
@@ -59,7 +59,7 @@ const CategoryFilter = ({ categories }: { categories: string[] }) => {
        categoryParam === category && "ring-2 text-primary"
       )}
       asChild>
-      <Link href={buildHref("category", category)}>{category}</Link>
+      <Link href={buildHref("category", category)}>{capitalize(category)}</Link>
      </MotionButton>
     ))}
    </div>

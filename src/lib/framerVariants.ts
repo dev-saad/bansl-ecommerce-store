@@ -33,3 +33,31 @@ export const buttonVariants = {
   },
  },
 };
+
+const delays = [0.2, 0.4, 0.6, 0.8];
+export const staggerChildren = {
+ default: {
+  opacity: 0,
+  y: 20,
+ },
+ animate: (index: number) => ({
+  opacity: 1,
+  y: 0,
+  transition: {
+   delay: delays[index % delays.length],
+  },
+ }),
+};
+
+export const cardVariants = {
+ initial: {
+  opacity: 0,
+  scale: 1.1,
+  filter: "blur(5px)",
+ },
+ animate: {
+  opacity: 1,
+  scale: 1,
+  filter: "blur(0px)",
+ },
+};
