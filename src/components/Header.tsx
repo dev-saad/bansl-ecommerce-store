@@ -335,7 +335,7 @@ const Header = () => {
            {items.length > 0 ? (
             items.map((item) => (
              <m.div
-              className="flex gap-4 pb-5"
+              className="flex flex-col md:flex-row gap-4 pb-5"
               key={item.id}
               initial={{
                opacity: 0,
@@ -352,7 +352,9 @@ const Header = () => {
               <Img src={item.img} alt={item.name} className="w-20 h-22" />
               <div className="flex-1 h-full flex justify-between">
                <div className="h-full flex flex-col gap-3">
-                <p className="text-xl font-medium">{item.name}</p>
+                <p className="text-base md:text-lg lg:text-xl font-medium">
+                 {item.name}
+                </p>
                 <Counter
                  size="sm"
                  defaultQuantity={item.quantity}

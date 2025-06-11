@@ -4,7 +4,7 @@ import Form from "@/components/checkout/Form";
 const CheckoutPage = () => {
  return (
   <section className="relative">
-   <div className="container flex gap-10">
+   <div className="container flex flex-col lg:flex-row gap-10">
     <Form />
     <CardRight />
    </div>

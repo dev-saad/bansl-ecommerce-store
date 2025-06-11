@@ -7,7 +7,14 @@ import { useCheckoutStore } from "@/store/checkoutStore";
 import Link from "next/link";
 import Img from "../Image";
 import MotionButton from "../motion-elements/MotionButton";
-import { Card, CardContent, CardHeader } from "../ui/card";
+import { Button } from "../ui/button";
+import {
+ Card,
+ CardAction,
+ CardContent,
+ CardFooter,
+ CardHeader,
+} from "../ui/card";
 import { Input } from "../ui/input";
 
 const CardRight = () => {
@@ -18,7 +25,7 @@ const CardRight = () => {
   shippings.find((s) => s.value === shippingMethod)?.cost || 0;
 
  return (
-  <div className="flex-1 max-w-[600px] h-fit sticky top-25">
+  <div className="flex-1 max-w-full lg:max-w-[600px] h-fit lg:sticky top-25">
    <Card>
     <CardHeader>
      <h4 className="text-xl font-medium">Order Summery</h4>
@@ -85,6 +92,11 @@ const CardRight = () => {
       </div>
      </div>
     </CardContent>
+    <CardFooter className="lg:hidden">
+     <CardAction className="w-full">
+      <Button className="w-full cursor-pointer">Pay Now</Button>
+     </CardAction>
+    </CardFooter>
    </Card>
   </div>
  );

@@ -238,7 +238,7 @@ const Form = () => {
      </RadioGroup>
     </form>
    </CardContent>
-   <CardFooter>
+   <CardFooter className="hidden lg:block">
     <CardAction className="w-full">
      <Button className="w-full cursor-pointer">Pay Now</Button>
     </CardAction>
