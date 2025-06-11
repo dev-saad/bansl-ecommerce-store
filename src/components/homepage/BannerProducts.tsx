@@ -43,7 +43,7 @@ const BannerProducts = ({
   if (!isHovered) {
    const interval = setInterval(() => {
     setActiveProduct((prev) => (prev === products.length - 1 ? 0 : prev + 1));
-   }, 10000);
+   }, 5000);
    return () => clearInterval(interval); // cleanup on unmount
   }
  }, [isHovered]);
