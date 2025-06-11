@@ -54,7 +54,10 @@ const InputWithLabel: React.FC<InputWithLabelProps> = ({
    {!!label && (
     <FLabel
      htmlFor={id}
-     className={cn(type === "checkbox" && "font-normal", "mb-1")}>
+     className={cn(
+      type === "checkbox" && "font-normal",
+      type === "checkbox" && "mb-1"
+     )}>
      {label}
     </FLabel>
    )}

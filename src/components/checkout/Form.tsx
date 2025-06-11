@@ -51,7 +51,7 @@ const Form = () => {
       type="text"
       mainClass="col-span-2"
      />
-     <div className="flex justify-between w-full col-span-2 [&>div]:flex-1 gap-5">
+     <div className="flex flex-wrap justify-between w-full col-span-2 [&>div]:flex-1 [&>div]:min-w-[170px] gap-5">
       <CustomCombobox
        items={cities}
        setValue={setSelectedCity}
