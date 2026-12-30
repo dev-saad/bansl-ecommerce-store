@@ -70,35 +70,13 @@ const ProductPage = async ({ params }: { params: Promise<{ id: string }> }) => {
      </div>
      <div className="w-full max-w-3xl flex flex-col gap-4">
       <h2 className="text-2xl font-medium">Product Details</h2>
-      <p className="text-muted-foreground">
-       Lorem ipsum dolor sit amet consectetur adipisicing elit. Nisi consequatur
-       quae aliquam laudantium repellat iure? Consequatur maiores, quae odio
-       quasi rerum nisi quas tenetur ullam deserunt, cum sequi iure non.
-      </p>
-      <p className="text-muted-foreground">
-       Lorem ipsum dolor sit amet consectetur adipisicing elit. Corrupti
-       architecto expedita est sequi, dignissimos reprehenderit eos libero
-       dolorum. Recusandae repellat at eos velit laborum facere quo qui deleniti
-       reprehenderit nobis.
-      </p>
+      <p className="text-muted-foreground">{product.description}</p>
       <ul className="list-disc list-outside pl-6 text-muted-foreground flex flex-col gap-2">
+       <li>Wood: {product.wood_type}</li>
+       <li>Finish: {product.finish}</li>
        <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-        pariatur, expedita corrupti hic magni fugit eaque quos iusto magnam
-        porro! Officiis provident atque possimus esse libero adipisci, autem
-        cupiditate neque.
-       </li>
-       <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-        pariatur, expedita corrupti hic magni fugit eaque quos iusto magnam
-        porro! Officiis provident atque possimus esse libero adipisci, autem
-        cupiditate neque.
-       </li>
-       <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos
-        pariatur, expedita corrupti hic magni fugit eaque quos iusto magnam
-        porro! Officiis provident atque possimus esse libero adipisci, autem
-        cupiditate neque.
+        Size: {product.dimensions.width} x {product.dimensions.depth} x{" "}
+        {product.dimensions.height} cm
        </li>
       </ul>
      </div>

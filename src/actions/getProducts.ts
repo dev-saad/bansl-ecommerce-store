@@ -1,48 +1,33 @@
 "use server";
 
 import { productLink } from "@/lib/config";
+import { sampleProducts } from "@/lib/sampleProducts";
 import { ProductType } from "@/types/product";
 import { notFound } from "next/navigation";
 
-export async function getTopProducts(): Promise<ProductType[]> {
+async function getCatalog(): Promise<ProductType[]> {
+ const url = process.env.NEXT_PUBLIC_BASE_URL;
+ if (!url) return sampleProducts;
  try {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}?featured`, {
-   cache: "no-store",
+  const response = await fetch(`${url}?limit=100`, {
+   next: { revalidate: 3600 },
+   signal: AbortSignal.timeout(5000),
   });
-
-  if (!response.ok) {
-   throw new Error("Failed to fetch top products");
-  }
-
-  const data = await response.json();
-  const products = await data.data;
-  return products;
+  if (!response.ok) throw new Error("Failed to fetch products");
+  const { data } = await response.json();
+  return data?.length ? data : sampleProducts;
  } catch (error) {
-  console.error("Error fetching top products:", error);
-  return [];
+  console.error("Error fetching products:", error);
+  return sampleProducts;
  }
 }
 
+export async function getTopProducts(): Promise<ProductType[]> {
+ return (await getCatalog()).filter((product) => product.featured).slice(0, 8);
+}
+
 export async function getPopularProducts(): Promise<ProductType[]> {
- try {
-  const response = await fetch(
-   `${process.env.NEXT_PUBLIC_BASE_URL}?max_stock=1000&limit=4&offset=1`,
-   {
-    cache: "force-cache", // Ensures fresh data on every request
-   }
-  );
-
-  if (!response.ok) {
-   throw new Error("Failed to fetch top products");
-  }
-
-  const data = await response.json();
-  const products = await data.data;
-  return products;
- } catch (error) {
-  console.error("Error fetching popular products:", error);
-  return [];
- }
+ return (await getCatalog()).slice(1, 5);
 }
 
 export const getProducts = async ({
@@ -58,50 +43,31 @@ export const getProducts = async ({
  page?: string;
  numberOfProducts?: number;
 }): Promise<{ products: ProductType[]; total: number }> => {
- try {
-  const response = await fetch(
-   `${
-    process.env.NEXT_PUBLIC_BASE_URL
-   }?limit=${numberOfProducts}&sort=${sort}&name=${search}&offset=${
-    (Number(page) - 1) * 12
-   }${category && `&category=${category}`}`,
-   { cache: "force-cache" }
-  );
-
-  if (!response.ok) {
-   throw new Error("Failed to fetch products by category");
-  }
-
-  const data = await response.json();
-  const products = await data.data;
-  const total = await data.count;
-  return { products: products, total: total };
- } catch (error) {
-  console.error("Error fetching products by category:", error);
-  return {
-   products: [],
-   total: 0,
-  };
- }
+ const matches = (await getCatalog()).filter(
+  (product) =>
+   (!category || product.category === category) &&
+   (!search || product.name.toLowerCase().includes(search.toLowerCase()))
+ );
+ matches.sort((a, b) => {
+  if (sort === "price_asc") return a.price - b.price;
+  if (sort === "price_desc") return b.price - a.price;
+  if (sort === "newest") return b.created_at.localeCompare(a.created_at);
+  if (sort === "oldest") return a.created_at.localeCompare(b.created_at);
+  return a.name.localeCompare(b.name);
+ });
+ const offset = (Number(page) - 1) * 12;
+ return {
+  products: matches.slice(offset, offset + numberOfProducts),
+  total: matches.length,
+ };
 };
 
 export const getProductById = async (id: string) => {
- try {
-  const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL}/${id}`, {
-   next: { revalidate: 60 * 60 * 24 },
-  });
-
-  if (!response.ok) {
-   throw new Error("Error fetching the product:");
-  }
-
-  const data = await response.json();
-  const productDetails = await data.data;
-  return productDetails;
- } catch (error) {
-  console.error("Error fetching the product:", error);
-  notFound();
- }
+ const product = (await getCatalog()).find(
+  (item) => item.sku === id || item.id === id
+ );
+ if (!product) notFound();
+ return product;
 };
 
 export async function getProductDropDownItems() {

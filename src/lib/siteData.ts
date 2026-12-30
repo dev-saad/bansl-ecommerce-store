@@ -82,22 +82,22 @@ export const socials: { name: string; Icon: IconType; link: string }[] = [
  {
   name: "Facebook",
   Icon: SiFacebook,
-  link: "www.facebook.com",
+  link: "https://www.facebook.com",
  },
  {
   name: "X",
   Icon: SiX,
-  link: "www.x.com",
+  link: "https://www.x.com",
  },
  {
   name: "YouTube",
   Icon: SiYoutube,
-  link: "www.youtube.com",
+  link: "https://www.youtube.com",
  },
  {
   name: "Instagram",
   Icon: SiInstagram,
-  link: "www.instagram.com",
+  link: "https://www.instagram.com",
  },
 ];
 
