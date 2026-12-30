@@ -117,22 +117,13 @@ const ProductRight = (product: ProductType) => {
      <AccordionContent className="py-2 px-4 text-base text-muted-foreground">
       <ul className="list-disc pl-4 flex flex-col gap-2">
        <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto provident
-        quia debitis blanditiis doloribus nesciunt dolore sed ducimus unde
-        accusamus similique non optio reiciendis rem, minima odit libero. Eos,
-        accusamus!
+        Can I order from this store? No. Bansl is a demo storefront, so no payments are taken and nothing ships.
        </li>
        <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto provident
-        quia debitis blanditiis doloribus nesciunt dolore sed ducimus unde
-        accusamus similique non optio reiciendis rem, minima odit libero. Eos,
-        accusamus!
+        Are the products real? The catalogue is sample data made to show browsing, filtering and the cart.
        </li>
        <li>
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Iusto provident
-        quia debitis blanditiis doloribus nesciunt dolore sed ducimus unde
-        accusamus similique non optio reiciendis rem, minima odit libero. Eos,
-        accusamus!
+        Can I have a store like this? Yes. The same structure works with your own products and checkout.
        </li>
       </ul>
      </AccordionContent>

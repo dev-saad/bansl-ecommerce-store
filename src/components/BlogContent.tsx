@@ -142,10 +142,7 @@ const BlogContent = ({ blog }: MDXContentProps) => {
        </CardHeader>
        <CardContent>
         <CardDescription className="text-muted-foreground">
-         Lorem ipsum dolor sit amet consectetur adipisicing elit. Itaque
-         nesciunt reprehenderit iure ad, assumenda dolorum dolor. Itaque dolor
-         reprehenderit, molestiae ipsum nesciunt libero facere odio! Iure ipsum
-         natus voluptate quia.
+         Sample comment: clear tips, and the photos make the ideas easy to picture at home.
         </CardDescription>
        </CardContent>
       </Card>
